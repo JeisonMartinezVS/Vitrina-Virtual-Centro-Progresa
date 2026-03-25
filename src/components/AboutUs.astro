@@ -2,133 +2,139 @@
 
 ---
 
-<div class="w-full py-6">
-  <button
-    id="toggleBtn"
-    class="flex items-center w-[96%] p-5 mx-auto roundend-full shadow justify-between cursor-pointer"
-  >
-    <span class="text-purple-800 font-bold text-xl"
-      >Conoce más sobre nosotros</span
+<section id="about" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Toggle Button -->
+    <button
+      id="toggleBtn"
+      class="w-full flex items-center justify-between p-6 bg-surface rounded-2xl shadow-sm border border-surface-alt/50 transition-all duration-300 hover:shadow-lg hover:border-accent/30 cursor-pointer group"
     >
-    <i id="chevron" class="fa-solid fa-chevron-down text-purple-800"></i>
-  </button>
-  <div
-    id="content"
-    class="w-[96%] mx-auto p-5 bg-white shadow hidden"
-  >
-    <div class="grid grid-cols-2 gap-4">
-      <div class="text-gray-700 text-base flex flex-col">
-        <div class="mb-8">
-          <span class="font-bold text-xl">Nuestra Misión</span>
-          <p class="mt-4">
-            En Vitrina Virtual Centro Progresa, nuestra misión es impulsar el
-            talento emprendedor de los estudiantes de UNIMINUTO, brindándoles
-            las herramientas, el conocimiento y el apoyo necesario para
-            convertir sus ideas innovadoras en emprendimientos exitosos que
-            generen impacto positivo en la sociedad.
-          </p>
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
+          <i class="fa-solid fa-building-columns text-xl text-accent"></i>
         </div>
-        <div>
-          <span class="font-bold text-xl mb-2">Nuestros Valores</span>
-          <ul class="list-disc list-inside">
-            <li class="mt-2">Innovación y creatividad</li>
-            <li class="mt-2">Compromiso social</li>
-            <li class="mt-2">Trabajo colaborativo</li>
-            <li class="mt-2">Excelencia académica</li>
-            <li class="mt-2">Desarrollo sostenible</li>
-          </ul>
-        </div>
+        <span class="text-xl md:text-2xl font-display font-bold text-primary">
+          Conoce más sobre nosotros
+        </span>
       </div>
-      <div class="text-gray-700 text-base flex flex-col">
-        <div class="mb-4 flex flex-col">
-          <span class="font-bold text-xl">Nuestros Servicios</span>
-          <div class="mt-4 flex flex-row gap-2 items-center">
-            <i
-              class="fa-regular fa-circle-check text-2xl bg-purple-300 rounded-full text-purple-950"
-            ></i>
-            <div>
-              <span class="font-bold">Asesoría Empresarial</span>
-              <p>
-                Orientación personalizada para el desarrollo de tu idea de
-                negocio.
+      <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm group-hover:shadow transition-all duration-300">
+        <i id="chevron" class="fa-solid fa-chevron-down text-accent transition-transform duration-300"></i>
+      </div>
+    </button>
+    
+    <!-- Content -->
+    <div
+      id="content"
+      class="mt-4 bg-white rounded-2xl shadow-sm border border-surface-alt/50 overflow-hidden hidden"
+    >
+      <div class="p-8 md:p-12">
+        <div class="grid md:grid-cols-2 gap-12">
+          <!-- Left Column -->
+          <div>
+            <div class="mb-10">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                  <i class="fa-solid fa-bullseye text-accent"></i>
+                </div>
+                <h3 class="text-xl font-display font-bold text-primary">Nuestra Misión</h3>
+              </div>
+              <p class="text-text-muted leading-relaxed">
+                En Vitrina Virtual Centro Progresa, nuestra misión es impulsar el
+                talento emprendedor de los estudiantes de UNIMINUTO, brindándoles
+                las herramientas, el conocimiento y el apoyo necesario para
+                convertir sus ideas innovadoras en emprendimientos exitosos que
+                generen impacto positivo en la sociedad.
               </p>
             </div>
-          </div>
-          <div class="mt-4 flex flex-row gap-2 items-center">
-            <i
-              class="fa-regular fa-circle-check text-2xl bg-purple-300 rounded-full text-purple-950"
-            ></i>
+            
             <div>
-              <span class="font-bold">Capacitación</span>
-              <p>
-                Talleres y cursos para fortalecer tus habilidades emprendedoras.
-              </p>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                  <i class="fa-solid fa-heart text-accent"></i>
+                </div>
+                <h3 class="text-xl font-display font-bold text-primary">Nuestros Valores</h3>
+              </div>
+              <ul class="space-y-3">
+                {["Innovación y creatividad", "Compromiso social", "Trabajo colaborativo", "Excelencia académica", "Desarrollo sostenible"].map((value) => (
+                  <li class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-accent"></span>
+                    <span class="text-text-muted">{value}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-          <div class="mt-4 flex flex-row gap-2 items-center">
-            <i
-              class="fa-regular fa-circle-check text-2xl bg-purple-300 rounded-full text-purple-950"
-            ></i>
-            <div>
-              <span class="font-bold">Networking</span>
-              <p>Conexión con otros emprendedores y posibles inversionistas.</p>
+          
+          <!-- Right Column -->
+          <div>
+            <div class="mb-10">
+              <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                  <i class="fa-solid fa-handshake text-accent"></i>
+                </div>
+                <h3 class="text-xl font-display font-bold text-primary">Nuestros Servicios</h3>
+              </div>
+              
+              <div class="space-y-4">
+                {[
+                  { icon: "fa-lightbulb", title: "Asesoría Empresarial", desc: "Orientación personalizada para el desarrollo de tu idea de negocio." },
+                  { icon: "fa-graduation-cap", title: "Capacitación", desc: "Talleres y cursos para fortalecer tus habilidades emprendedoras." },
+                  { icon: "fa-users", title: "Networking", desc: "Conexión con otros emprendedores y posibles inversionistas." },
+                  { icon: "fa-store", title: "Vitrina Virtual", desc: "Espacio digital para mostrar y comercializar tus productos o servicios." }
+                ].map((service) => (
+                  <div class="flex gap-4 p-4 rounded-xl bg-surface/50 hover:bg-surface transition-colors duration-300">
+                    <div class="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center flex-shrink-0">
+                      <i class:list={["fa-solid", service.icon, "text-success"]}></i>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-primary mb-1">{service.title}</h4>
+                      <p class="text-sm text-text-muted">{service.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-          <div class="mt-4 flex flex-row gap-2 items-center">
-            <i
-              class="fa-regular fa-circle-check text-2xl bg-purple-300 rounded-full text-purple-950"
-            ></i>
+            
             <div>
-              <span class="font-bold">Vitrina Virtual</span>
-              <p>
-                Espacio digital para mostrar y comercializar tus productos o
-                servicios.
-              </p>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                  <i class="fa-solid fa-share-nodes text-accent"></i>
+                </div>
+                <h3 class="text-xl font-display font-bold text-primary">Síguenos en redes</h3>
+              </div>
+              <div class="flex gap-3">
+                {[
+                  { href: "https://www.facebook.com/centroprogresa/", icon: "fa-facebook-f", bg: "hover:bg-blue-600" },
+                  { href: "https://www.instagram.com/centroprogresa/", icon: "fa-instagram", bg: "hover:bg-pink-600" },
+                  { href: "https://twitter.com/centroprogresa", icon: "fa-twitter", bg: "hover:bg-sky-500" },
+                  { href: "https://www.linkedin.com/company/centroprogresa/", icon: "fa-linkedin-in", bg: "hover:bg-blue-700" }
+                ].map((social) => (
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    class:list={["w-12 h-12 rounded-xl bg-surface flex items-center justify-center text-text-muted transition-all duration-300 hover:text-white hover:scale-110", social.bg]}
+                  >
+                    <i class:list={["fa-brands", social.icon, "text-lg"]}></i>
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
-        <div>
-          <span class="font-bold text-xl mb-2">Síguenos en redes sociales</span>
-          <div class="flex gap-4 mt-2 text-3xl">
-            <a
-              href="https://www.facebook.com/centroprogresa/"
-              target="_blank"
-              class="text-blue-600"><i class="fa-brands fa-facebook"></i></a
-            >
-            <a
-              href="https://www.instagram.com/centroprogresa/"
-              target="_blank"
-              class="text-pink-600"><i class="fa-brands fa-instagram"></i></a
-            >
-            <a
-              href="https://twitter.com/centroprogresa"
-              target="_blank"
-              class="text-blue-400"><i class="fa-brands fa-twitter"></i></a
-            >
-            <a
-              href="https://www.linkedin.com/company/centroprogresa/"
-              target="_blank"
-              class="text-blue-700"><i class="fa-brands fa-linkedin"></i></a
-            >
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <script lang="ts">
   let toggleBtn = document.getElementById("toggleBtn");
   let chevronIcon = document.getElementById("chevron");
   let content = document.getElementById("content");
-  let chevron = true;
+  let isOpen = false;
 
   toggleBtn?.addEventListener("click", () => {
-    chevron = !chevron;
-    chevronIcon?.classList.toggle("fa-chevron-down", chevron);
-    chevronIcon?.classList.toggle("fa-chevron-up", !chevron);
-    content?.classList.toggle("hidden", chevron);
-    content?.classList.toggle("block", !chevron);
+    isOpen = !isOpen;
+    chevronIcon?.classList.toggle("rotate-180", isOpen);
+    content?.classList.toggle("hidden", !isOpen);
   });
 </script>
-

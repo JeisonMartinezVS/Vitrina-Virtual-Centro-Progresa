@@ -4,96 +4,119 @@
 
 <div
   id="modal"
-  class="fixed inset-0 flex items-center justify-center bg-black/50 text-black z-50 hidden"
+  class="fixed inset-0 flex items-center justify-center bg-primary/60 backdrop-blur-sm z-50 hidden p-4"
 >
   <div
-    class="bg-white rounded-lg p-6 w-full max-w-4xl h-[90%] relative overflow-y-scroll"
+    class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] relative overflow-hidden animate-modal-in"
   >
-    <div class="flex flex-row justify-between items-center">
-      <h2 class="text-2xl font-bold mb-4 text-black modal-title"></h2>
-      <button
-        onclick="closeModal()"
-        class="absolute top-2 right-3 text-gray-500 hover:text-black text-2xl"
-      >
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-    <hr class="text-gray-600 py-3" />
-    <div class="grid md:grid-cols-2 grid-cols-1 gap-6">
-      <div>
-        <img
-          id="modalImage"
-          class="rounded-lg w-full h-auto object-cover col-span-2 mb-4"
-        />
-        <div id="modalProductImages" class="flex flex-row gap-3"></div>
-      </div>
-      <div class="w-full">
-        <!-- <div class="flex items-center mb-2">
-          <i class="fa-solid fa-tag text-black mr-2"></i>
-          <h3 class="text-xs text-gray-500" id="modalCategory"></h3>
-        </div> -->
-        <h2
-          id="modalTitle"
-          class="text-2xl font-bold mb-4 text-black modal-title"
+    <!-- Header -->
+    <div class="sticky top-0 bg-white border-b border-surface-alt z-10 px-6 py-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl md:text-2xl font-display font-bold text-primary modal-title truncate pr-8"></h2>
+        <button
+          onclick="closeModal()"
+          class="absolute top-4 right-4 w-10 h-10 rounded-full bg-surface flex items-center justify-center text-text-muted hover:bg-surface-alt hover:text-primary transition-all duration-300 cursor-pointer"
         >
-        </h2>
-        <div class="flex items-center mb-2">
-          <i class="fa-solid fa-user text-black mr-2"></i>
-          <h3 class="text-xs text-gray-500" id="modalEntrepreneur"></h3>
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Content -->
+    <div class="overflow-y-auto max-h-[calc(90vh-80px)] p-6">
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Image Section -->
+        <div class="space-y-4">
+          <div class="aspect-square rounded-xl overflow-hidden bg-surface">
+            <img
+              id="modalImage"
+              class="w-full h-full object-cover"
+              alt="Emprendimiento"
+            />
+          </div>
+          <div id="modalProductImages" class="flex flex-wrap gap-3"></div>
         </div>
-        <p id="modalDescription" class="text-black my-4"></p>
-        <div id="modalPriceWrapper" class="flex items-center mb-4 hidden">
-          <i class="fa-solid fa-dollar-sign text-black mr-2"></i>
-          <h3 class="text-md text-black font-bold" id="modalPrice"></h3>
-        </div>
-        <div id="modalStatusWrapper" class="flex items-center mb-4 hidden">
-          <i class="fa-solid fa-check-circle text-black mr-2"></i>
-          <h3 class="text-md font-bold" id="modalStatus"></h3>
-        </div>
-        <!-- <div class="flex items-center mb-4">
-          <i class="fa-solid fa-location-dot text-black mr-2"></i>
-          <h3 class="text-xs text-gray-500" id="modalEntrepreneur"></h3>
-        </div>
-        <div class="flex items-center mb-4">
-          <i class="fa-solid fa-calendar text-black mr-2"></i>
-          <h3 class="text-xs text-gray-500" id="modalEntrepreneur"></h3>
-        </div> -->
-        <div class="flex items-center mb-4">
-          <i class="fa-solid fa-phone text-black mr-2"></i>
-          <h3 class="text-xs text-gray-500" id="modalPhone"></h3>
-        </div>
-        <div class="flex items-center mb-8">
-          <i class="fa-solid fa-envelope text-black mr-2"></i>
-          <h3 class="text-xs text-gray-500" id="modalEmail"></h3>
-        </div>
-        <div class="social-links pb-6">
-          <p class="text-xl font-bold">Redes Sociales</p>
-          <div id="modalSocialLinks" class="flex gap-4 mt-2">
-            <!-- <a href="#" class="text-blue-500 hover:text-blue-700">
-              <i class="fa-brands fa-facebook-f"></i>
+        
+        <!-- Info Section -->
+        <div class="flex flex-col">
+          <h2
+            id="modalTitle"
+            class="text-2xl font-display font-bold text-primary mb-3"
+          ></h2>
+          
+          <div class="flex items-center gap-2 text-text-muted mb-4">
+            <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center">
+              <i class="fa-solid fa-user text-accent text-sm"></i>
+            </div>
+            <span id="modalEntrepreneur" class="text-sm font-medium"></span>
+          </div>
+          
+          <p id="modalDescription" class="text-text-muted leading-relaxed mb-6"></p>
+          
+          <div id="modalPriceWrapper" class="hidden mb-4">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 rounded-xl">
+              <i class="fa-solid fa-tag text-accent"></i>
+              <span id="modalPrice" class="text-lg font-bold text-accent"></span>
+            </div>
+          </div>
+          
+          <div id="modalStatusWrapper" class="hidden mb-6">
+            <span id="modalStatus" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-semibold"></span>
+          </div>
+          
+          <div class="space-y-3 mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-surface flex items-center justify-center">
+                <i class="fa-solid fa-phone text-accent"></i>
+              </div>
+              <span id="modalPhone" class="text-sm text-text-muted"></span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-surface flex items-center justify-center">
+                <i class="fa-solid fa-envelope text-accent"></i>
+              </div>
+              <span id="modalEmail" class="text-sm text-text-muted"></span>
+            </div>
+          </div>
+          
+          <div class="mb-6">
+            <p class="text-sm font-semibold text-primary mb-3">Redes Sociales</p>
+            <div id="modalSocialLinks" class="flex gap-2"></div>
+          </div>
+          
+          <div class="mt-auto">
+            <a
+              id="modalWpp"
+              target="_blank"
+              rel="noopener"
+              class="flex items-center justify-center gap-2 w-full py-4 bg-success text-white font-semibold rounded-xl hover:bg-success/90 transition-all duration-300 cursor-pointer"
+            >
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              Contactar por WhatsApp
             </a>
-            <a href="#" class="text-blue-400 hover:text-blue-600">
-              <i class="fa-brands fa-twitter"></i>
-            </a>
-            <a href="#" class="text-pink-500 hover:text-pink-700">
-              <i class="fa-brands fa-instagram"></i>
-            </a>
-            <a href="#" class="text-red-500 hover:text-red-700">
-              <i class="fa-brands fa-youtube"></i>
-            </a> -->
           </div>
         </div>
-        <a
-          id="modalWpp"
-          target="_blank"
-          rel="noopener"
-          class="bg-green-400 py-3 px-16 w-full cursor-pointer text-white rounded-lg"
-          ><i class="fa-brands fa-whatsapp pr-2"></i>Contacta Conmigo</a
-        >
       </div>
     </div>
   </div>
 </div>
+
+<style>
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  
+  .animate-modal-in {
+    animation: modal-in 0.3s ease-out;
+  }
+</style>
 
 <script is:inline>
   async function openModal(
@@ -124,10 +147,6 @@
     }
 
     try {
-      // Api desarrollo
-      //   const usersRes = await fetch("/api/users-manager/entrepreneurs/");
-
-      // Api Produccion
       const usersRes = await fetch(
         "https://virtualcase-backend.onrender.com/users-manager/entrepreneurs/"
       );
@@ -142,12 +161,6 @@
 
       const entrepreneurId = match.id;
 
-      // Api Desarrollo
-      //   const res = await fetch(
-      //     `/api/items-manager/social_links/?entrepreneur_id=${entrepreneurId}`
-      //   );
-
-      // Api Produccion
       const res = await fetch(
         `https://virtualcase-backend.onrender.com/items-manager/social_links/?entrepreneur_id=${entrepreneurId}`
       );
@@ -167,14 +180,25 @@
         whatsapp: "fa-whatsapp",
       };
 
+      const platformColors = {
+        facebook: "hover:bg-blue-600",
+        twitter: "hover:bg-sky-500",
+        instagram: "hover:bg-pink-600",
+        youtube: "hover:bg-red-600",
+        linkedin: "hover:bg-blue-700",
+        tiktok: "hover:bg-black",
+        whatsapp: "hover:bg-green-600",
+      };
+
       links.forEach((link) => {
         const platform = link.platform.toLowerCase();
         const icon = platformIcons[platform] || "fa-globe";
+        const color = platformColors[platform] || "hover:bg-gray-600";
 
         const a = document.createElement("a");
         a.href = link.url;
         a.target = "_blank";
-        a.className = "hover:opacity-75 text-xl";
+        a.className = `w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center text-gray-600 transition-all duration-300 hover:text-white ${color}`;
         a.innerHTML = `<i class="fa-brands ${icon}"></i>`;
         container.appendChild(a);
       });
@@ -182,7 +206,6 @@
       const productsRes = await fetch(
         "https://virtualcase-backend.onrender.com/items-manager/products/"
       );
-      //   const productsRes = await fetch("/api/items-manager/products/");
       const products = await productsRes.json();
 
       const filteredProducts = products.filter(
@@ -196,7 +219,7 @@
       originalThumbnail.src = originalImage;
       originalThumbnail.alt = "Imagen principal";
       originalThumbnail.className =
-        "cursor-pointer object-cover border-2 border-purple-900 rounded-lg w-16 h-16 ring-2 ring-purple-700"; // activa por defecto
+        "cursor-pointer object-cover rounded-lg w-16 h-16 border-2 border-accent ring-2 ring-accent/30";
 
       originalThumbnail.addEventListener("click", () => {
         document.getElementById("modalImage").src = originalImage;
@@ -209,9 +232,9 @@
 
         const allThumbnails = imagesContainer.querySelectorAll("img");
         allThumbnails.forEach((i) =>
-          i.classList.remove("ring-2", "ring-purple-700")
+          i.classList.remove("ring-2", "ring-accent/30", "border-accent")
         );
-        originalThumbnail.classList.add("ring-2", "ring-purple-700");
+        originalThumbnail.classList.add("ring-2", "ring-accent/30", "border-accent");
       });
 
       imagesContainer.appendChild(originalThumbnail);
@@ -221,44 +244,37 @@
         img.src = product.image_path;
         img.alt = product.name;
         img.className =
-          "cursor-pointer object-cover border-2 border-purple-900 rounded-lg w-16 h-16";
+          "cursor-pointer object-cover rounded-lg w-16 h-16 border-2 border-gray-200 hover:border-accent transition-colors duration-300";
 
-        // Hacer clic en miniatura la convierte en la imagen principal
         img.addEventListener("click", () => {
           document.getElementById("modalImage").src = product.image_path;
           document.getElementById("modalDescription").textContent =
             product.description;
           document.getElementById("modalTitle").textContent = product.name;
-          // Mostrar precio
+          
           const priceWrapper = document.getElementById("modalPriceWrapper");
           const priceEl = document.getElementById("modalPrice");
-          priceEl.textContent = `$${Number(product.price).toFixed(2)}`;
+          priceEl.textContent = `$${Number(product.price).toLocaleString('es-CO')}`;
           priceWrapper.classList.remove("hidden");
 
-          // Mostrar estado
           const statusWrapper = document.getElementById("modalStatusWrapper");
           const statusEl = document.getElementById("modalStatus");
-          statusEl.textContent = product.status;
-          statusEl.className = "text-xs font-semibold";
-          statusEl.classList.remove("text-green-600", "text-red-600");
+          statusEl.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-semibold";
 
           if (product.status.toLowerCase() === "available") {
-            statusEl.textContent = "Producto disponible";
-            statusEl.classList.add("text-green-600");
+            statusEl.textContent = "Disponible";
+            statusEl.classList.add("bg-green-100", "text-green-700");
           } else {
-            statusEl.textContent = "Producto no disponible";
-            statusEl.classList.add("text-red-600");
+            statusEl.textContent = "No disponible";
+            statusEl.classList.add("bg-red-100", "text-red-700");
           }
           statusWrapper.classList.remove("hidden");
 
-          // Quitar clase activa de otras
           const allThumbnails = imagesContainer.querySelectorAll("img");
           allThumbnails.forEach((i) =>
-            i.classList.remove("ring-2", "ring-purple-700")
+            i.classList.remove("ring-2", "ring-accent/30", "border-accent")
           );
-
-          // Añadir clase activa a la imagen actual
-          img.classList.add("ring-2", "ring-purple-700");
+          img.classList.add("ring-2", "ring-accent/30", "border-accent");
         });
 
         imagesContainer.appendChild(img);
@@ -268,13 +284,29 @@
     }
 
     document.getElementById("modal").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
   }
 
   function closeModal() {
     document.getElementById("modal").classList.add("hidden");
     document.getElementById("modalPriceWrapper").classList.add("hidden");
-        document.getElementById("modalStatusWrapper").classList.add("hidden");
+    document.getElementById("modalStatusWrapper").classList.add("hidden");
+    document.body.style.overflow = "";
   }
+
+  // Close on backdrop click
+  document.getElementById("modal")?.addEventListener("click", (e) => {
+    if (e.target === document.getElementById("modal")) {
+      closeModal();
+    }
+  });
+
+  // Close on Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeModal();
+    }
+  });
 
   window.addEventListener("DOMContentLoaded", () => {
     const buttons = document.querySelectorAll(".open-modal-btn");
