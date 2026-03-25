@@ -2,19 +2,30 @@
 const { items } = Astro.props;
 
 const resp = await fetch('https://virtualcase-backend.onrender.com/items-manager/categories/')
-const data = await resp.json()
+const status = resp.status;
+const data = status === 200 ? await resp.json() : [];
 ---
 
-<div class="w-full py-10 bg-gray-100 p-4 flex flex-col items-center">
-  <span class="text-3xl font-bold mb-4 text-center">NUESTRA VARIEDAD DE EMPRENDIMIENTOS</span>
-  <hr class="w-1/2 border-t-2 border-gray-300 mb-4" />
-  <span class="text-center">Explora diferentes categorías de emprendimientos y descubre proyectos innovadores en cada una de ellas.</span>
-  <div class="grid grid-cols-3 md:flex gap-10 mt-4">
-    {data.map((categories: any) => (
-      <div title={categories.description} class="flex relative items-center justify-center w-20 h-20 bg-white rounded-full shadow hover:shadow-lg transition-shadow duration-300">
-        <i class:list={categories.icon + [" text-4xl"]}></i>
-        <p class="absolute -bottom-[25px] text-xs text-center truncate">{categories.name}</p>
-      </div>
-    ))}
-  </div>
+<div class="w-full py-16 bg-gradient-to-b from-gray-50 to-gray-100 px-4 flex flex-col items-center">
+  <span class="text-2xl md:text-3xl font-bold mb-3 text-center text-gray-800">NUESTRA VARIEDAD DE EMPRENDIMIENTOS</span>
+  <div class="w-20 h-1 bg-purple-600 rounded-full mb-4"></div>
+  <p class="text-center text-gray-600 max-w-2xl mb-8">Explora diferentes categorías de emprendimientos y descubre proyectos innovadores en cada una de ellas.</p>
+  
+  {status === 200 && data.length > 0 ? (
+    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:flex gap-6 md:gap-10">
+      {data.map((categories: any) => (
+        <div 
+          title={categories.description} 
+          class="category-item flex flex-col items-center justify-center group cursor-pointer"
+        >
+          <div class="flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-white rounded-full shadow-md group-hover:shadow-xl group-hover:scale-110 group-hover:bg-purple-50 transition-all duration-300 border-2 border-transparent group-hover:border-purple-200">
+            <i class:list={[categories.icon, "text-3xl md:text-4xl text-gray-600 group-hover:text-purple-700 transition-colors duration-300"]}></i>
+          </div>
+          <p class="mt-3 text-xs md:text-sm text-center text-gray-600 group-hover:text-purple-700 font-medium transition-colors duration-300">{categories.name}</p>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <p class="text-gray-500 my-6">No se pudieron cargar las categorías.</p>
+  )}
 </div>

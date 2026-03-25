@@ -14,7 +14,8 @@ const { header, footer } = config;
 		<link rel="icon" type="image/svg+xml" href="/Logo_VVCP.png" />
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Vitrina Virtual Centro Progresa - UNIMINUTO</title>
+		<meta name="description" content="Plataforma dedicada a impulsar y dar visibilidad a emprendedores locales de UNIMINUTO. Descubre proyectos innovadores y conecta con nuevos talentos." />
 	</head>
 	<body>
 		<Header items={header} />
@@ -26,6 +27,9 @@ const { header, footer } = config;
 </html>
 
 <style>
+	html {
+		scroll-behavior: smooth;
+	}
 	html,
 	body {
 		margin: 0;

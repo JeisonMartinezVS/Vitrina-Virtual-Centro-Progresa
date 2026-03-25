@@ -8,18 +8,112 @@ const {items} = Astro.props;
             alt="Logo Vitrina Virtual Centro Progresa"
             class="h-10 w-8 mr-2"
         />
-        <span class="text-xl">Vitrina Virtual Centro Progresa</span>
+        <span class="text-xl font-semibold hidden sm:inline">Vitrina Virtual Centro Progresa</span>
+        <span class="text-xl font-semibold sm:hidden">VVCP</span>
     </a>
     <nav>
-        <ul class="hidden md:flex space-x-4">
+        <ul class="hidden md:flex space-x-6">
             {items.menu.map((menu:any) => (
-                <li><a href={menu.link} class="hover:text-gray-400">{menu.name}</a></li>
+                <li>
+                    <a 
+                        href={menu.link} 
+                        class="relative text-gray-700 hover:text-purple-700 font-medium transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-0.5 after:bg-purple-700 after:transition-all after:duration-300 hover:after:w-full"
+                    >
+                        {menu.name}
+                    </a>
+                </li>
             ))}
         </ul>
     </nav>
-    <div class="flex md:hidden">
-    <i class="fa-solid fa-bars"></i>
-    </div>
+    
+    <!-- Mobile menu button -->
+    <button 
+        id="mobileMenuBtn"
+        class="flex md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 cursor-pointer"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+    >
+        <i id="menuIcon" class="fa-solid fa-bars text-xl text-gray-700"></i>
+    </button>
 </header>
 
+<!-- Mobile menu overlay -->
+<div 
+    id="mobileMenuOverlay" 
+    class="fixed inset-0 bg-black/50 z-40 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"
+></div>
 
+<!-- Mobile menu panel -->
+<nav 
+    id="mobileMenuPanel"
+    class="fixed top-0 right-0 h-full w-72 bg-white shadow-xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden"
+>
+    <div class="flex items-center justify-between p-4 border-b border-gray-200">
+        <span class="text-lg font-semibold text-purple-800">Menu</span>
+        <button 
+            id="closeMobileMenu"
+            class="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 cursor-pointer"
+            aria-label="Cerrar menu"
+        >
+            <i class="fa-solid fa-xmark text-xl text-gray-700"></i>
+        </button>
+    </div>
+    <ul class="flex flex-col p-4">
+        {items.menu.map((menu:any) => (
+            <li>
+                <a 
+                    href={menu.link} 
+                    class="mobile-menu-link flex items-center gap-3 px-4 py-3 text-gray-700 hover:text-purple-700 hover:bg-purple-50 rounded-lg font-medium transition-all duration-200"
+                >
+                    {menu.name}
+                </a>
+            </li>
+        ))}
+    </ul>
+    <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200">
+        <p class="text-xs text-gray-500 text-center">Vitrina Virtual Centro Progresa</p>
+    </div>
+</nav>
+
+<script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const closeMobileMenu = document.getElementById('closeMobileMenu');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileMenuPanel = document.getElementById('mobileMenuPanel');
+    const menuIcon = document.getElementById('menuIcon');
+    const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+    function openMobileMenu() {
+        mobileMenuOverlay?.classList.remove('opacity-0', 'pointer-events-none');
+        mobileMenuOverlay?.classList.add('opacity-100', 'pointer-events-auto');
+        mobileMenuPanel?.classList.remove('translate-x-full');
+        mobileMenuPanel?.classList.add('translate-x-0');
+        mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenuFn() {
+        mobileMenuOverlay?.classList.add('opacity-0', 'pointer-events-none');
+        mobileMenuOverlay?.classList.remove('opacity-100', 'pointer-events-auto');
+        mobileMenuPanel?.classList.add('translate-x-full');
+        mobileMenuPanel?.classList.remove('translate-x-0');
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+
+    mobileMenuBtn?.addEventListener('click', openMobileMenu);
+    closeMobileMenu?.addEventListener('click', closeMobileMenuFn);
+    mobileMenuOverlay?.addEventListener('click', closeMobileMenuFn);
+
+    // Close menu when clicking on a link
+    mobileMenuLinks.forEach(link => {
+        link.addEventListener('click', closeMobileMenuFn);
+    });
+
+    // Close menu on escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeMobileMenuFn();
+        }
+    });
+</script>
